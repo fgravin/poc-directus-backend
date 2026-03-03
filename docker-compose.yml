@@ -1,0 +1,59 @@
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    container_name: bornes-postgis
+    environment:
+      POSTGRES_DB: bornes_ev
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5433:5432"
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d bornes_ev"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  directus:
+    image: directus/directus:11
+    container_name: bornes-directus
+    ports:
+      - "8055:8055"
+    depends_on:
+      postgis:
+        condition: service_healthy
+    environment:
+      DB_CLIENT: pg
+      DB_HOST: postgis
+      DB_PORT: "5432"
+      DB_DATABASE: bornes_ev
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      ADMIN_EMAIL: admin@example.com
+      ADMIN_PASSWORD: admin123
+      KEY: a-random-key-for-directus-prototype
+      SECRET: a-random-secret-for-directus-prototype
+      WEBSOCKETS_ENABLED: "true"
+      CORS_ENABLED: "true"
+      CORS_ORIGIN: "true"
+    volumes:
+      - directus_uploads:/directus/uploads
+      - directus_extensions:/directus/extensions
+
+  frontend:
+    image: nginx:alpine
+    container_name: bornes-frontend
+    ports:
+      - "3000:80"
+    volumes:
+      - ./frontend:/usr/share/nginx/html:ro
+    depends_on:
+      - directus
+
+volumes:
+  pgdata:
+  directus_uploads:
+  directus_extensions:

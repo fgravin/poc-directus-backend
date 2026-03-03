@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bornes EV — Infrastructure de recharge</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="sidebar">
+    <div class="sidebar-header">
+      <h1>Bornes EV</h1>
+      <p class="subtitle">Infrastructure de recharge</p>
+    </div>
+    <div id="error-banner" class="error-banner hidden"></div>
+    <div class="sidebar-section">
+      <h2>Opérateurs</h2>
+      <div id="operators-list"></div>
+    </div>
+    <div class="sidebar-section">
+      <h2>Légende</h2>
+      <div class="legend">
+        <div class="legend-item"><span class="legend-dot active"></span> Active</div>
+        <div class="legend-item"><span class="legend-dot maintenance"></span> Maintenance</div>
+        <div class="legend-item"><span class="legend-dot hors_service"></span> Hors service</div>
+      </div>
+    </div>
+  </div>
+  <div id="map"></div>
+  <button id="sidebar-toggle" aria-label="Toggle sidebar">☰</button>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
