@@ -1,0 +1,25 @@
+{
+  "version": 1,
+  "skills": {
+    "Directus AI Assistant Integration": {
+      "source": "gumpen-app/directapp",
+      "sourceType": "github",
+      "computedHash": "7d7108f290af257daad471c296e90f7827ea7a337c733b093b3d0df66534350d"
+    },
+    "Directus Backend Architecture": {
+      "source": "gumpen-app/directapp",
+      "sourceType": "github",
+      "computedHash": "79cb77fb8933a96a0c03736c652a1d9533bbf0d592d7013dd17cc3b07e21cb08"
+    },
+    "Directus Development Workflow": {
+      "source": "gumpen-app/directapp",
+      "sourceType": "github",
+      "computedHash": "46f0073948aec5e551d915da311a40c10bda1d464f703cda1df1abf369caa256"
+    },
+    "Directus UI Extensions Mastery": {
+      "source": "gumpen-app/directapp",
+      "sourceType": "github",
+      "computedHash": "db666f9c01d824e76c5cfa28740a2dfea53cc69c0eccadc31a1c6c407af763e6"
+    }
+  }
+}
