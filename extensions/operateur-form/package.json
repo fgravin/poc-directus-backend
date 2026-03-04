@@ -1,0 +1,20 @@
+{
+  "name": "directus-extension-operateur-form",
+  "version": "1.0.0",
+  "type": "module",
+  "directus:extension": {
+    "type": "module",
+    "path": "dist/index.js",
+    "source": "src/index.ts",
+    "host": "^11.0.0"
+  },
+  "scripts": {
+    "build": "npx @directus/extensions-sdk build",
+    "dev": "npx @directus/extensions-sdk build -w"
+  },
+  "devDependencies": {
+    "@directus/extensions-sdk": "^17.0.9",
+    "typescript": "^5.4.0",
+    "vue": "^3.4.0"
+  }
+}
